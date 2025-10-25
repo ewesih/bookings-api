@@ -74,4 +74,30 @@ export class BookingsService {
             where: {event_id: eventId},
         })
     }
+
+    async top(limit: number){
+        const users = await this.prismaService.user.findMany({
+            where: {
+                bookings: {
+                some: {},
+            },
+        },
+        select: {
+            id: true,
+            email: true,
+            login: true,
+                _count: {
+        select: {
+            bookings: true,
+        },
+      },
+    },
+        orderBy: {
+            bookings: {
+            _count: 'desc',
+        },
+    },
+    });
+       return users;
+    }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, UsePipes } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Query, UsePipes } from '@nestjs/common';
 import { BookingsService } from './bookings.service';
 import { CreateBookingDto } from 'src/dto/createBooking.dto';
 import { ValidationPipe } from 'src/pipe/validation.pipe';
@@ -21,5 +21,10 @@ export class BookingsController {
     @Get('event/:id')
     async getEventBooking(@Param('id', ParseIntPipe) eventId: number) {
         return this.bookingService.getEventBookings(eventId)
+    }
+
+    @Get('top')
+    async getTop(@Query('limit') limit: number){ 
+        return this.bookingService.top(limit)
     }
 }
